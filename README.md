@@ -10,11 +10,12 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 ## 使い方
 
 - Claude Code・Cursor：DESIGN-ja-lite.md をプロジェクトに置き、CLAUDE.md や .cursor/rules から「日本語の画面はこの決まりで作る」と指します
-- v0・ChatGPT：DESIGN-ja-lite.md の中身を最初の指示に貼ります
+- v0：プロンプト欄の「+」→ Instructions → New Instruction を開き、Title に「日本語の画面の決まり」、Rule に DESIGN-ja-lite.md の中身を貼って Add。使うチャットで「+」からこの項目にチェックを入れると、チェックを外すまで効きます（[v0 の公式の説明](https://v0.app/docs/instructions)。2026-12-02 に書いてあった手順。文字数の上限は説明に書かれていません）
+- ChatGPT：DESIGN-ja-lite.md の中身を最初の指示に貼ります
 - 調べる：https://nihongo.komasu.app/ に HTML を貼るか、ブックマークレット.html のボタンをブックマークバーへドラッグして、調べたいページで押します
 - 件数だけ端末で数える：`node check-ja-lite.mjs <URL または HTML ファイル>`（スマホ375pxとPC1280pxで、見出しの途中折れ・行間・文字の小ささ・行頭禁則を数えます）
 - 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
-- 6業種の見本ページで数えた結果は 検査の結果.md
+- 見本ページ（5業種）で数えた結果は 検査の結果.md
 
 ## 製品版
 
