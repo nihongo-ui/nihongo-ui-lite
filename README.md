@@ -1,0 +1,25 @@
+# nihongo-ui-lite — AI が作る日本語のページを崩さない決まり（無料版）
+
+AIに日本語のページを作らせると起きる崩れ（行間が詰まる、1行が長すぎる、見出しが単語の途中で折れる、句読点や小さい「っ」が行の頭に来る、漢字だけ別のフォントで出る）を防ぐ決まりの一部と、押すだけの検査です。
+
+- DESIGN-ja-lite.md：AIに読ませる決まり（フォント、文字の大きさ、行間と字間、1行の字数、改行と禁則）
+- ブックマークレット.html：開いて、ボタンをブックマークバーへドラッグ。調べたいページで押すと、崩れに赤枠が付いて件数が出ます
+
+製品版には、日本の店や会社のページの型、Tailwind・Next.js の書き方、PC とスマホの幅で写真と一覧を出す検査の道具、孤立を防ぐ整える道具、6業種の見本が入っています。
+
+## 使い方
+
+- Claude Code・Cursor：DESIGN-ja-lite.md をプロジェクトに置き、CLAUDE.md や .cursor/rules から「日本語の画面はこの決まりで作る」と指します
+- v0・ChatGPT：DESIGN-ja-lite.md の中身を最初の指示に貼ります
+- 調べる：https://nihongo.komasu.app/ に HTML を貼るか、ブックマークレット.html のボタンをブックマークバーへドラッグして、調べたいページで押します
+- 件数だけ端末で数える：`node check-ja-lite.mjs <URL または HTML ファイル>`（スマホ375pxとPC1280pxで、見出しの途中折れ・行間・文字の小ささ・行頭禁則を数えます）
+- 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
+- 6業種の見本ページで数えた結果は 検査の結果.md
+
+## 製品版
+
+https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=readme
+
+## ライセンス
+
+MIT
