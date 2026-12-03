@@ -1,5 +1,7 @@
 # nihongo-ui-lite — AI が作る日本語のページを崩さない決まり（無料版）
 
+> **English summary:** Free, MIT-licensed rules file (DESIGN-ja-lite.md) for AI coding tools such as Claude Code and Cursor, so the Japanese web pages they generate keep proper Japanese typography: line height, line length, CJK line-breaking (kinsoku), headings that do not break mid-word, and Japanese font fallbacks. It also includes a bookmarklet that flags these issues on any page. On five sample pages with the same copy, English-default CSS had 132 issues and CSS written from DESIGN-ja-lite.md alone had 1 ([検査の結果.md](検査の結果.md)). The docs are in Japanese because the intended users build Japanese sites. A paid edition is sold separately; everything in this repository is free to use.
+
 AIに日本語のページを作らせると起きる崩れ（行間が詰まる、1行が長すぎる、見出しが単語の途中で折れる、句読点や小さい「っ」が行の頭に来る、漢字だけ別のフォントで出る）を防ぐ決まりの一部と、押すだけの検査です。
 
 - DESIGN-ja-lite.md：AIに読ませる決まり（フォント、文字の大きさ、行間と字間、1行の字数、改行と禁則）
