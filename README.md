@@ -9,13 +9,20 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 
 ## 使い方
 
-- Claude Code・Cursor：DESIGN-ja-lite.md をプロジェクトに置き、CLAUDE.md や .cursor/rules から「日本語の画面はこの決まりで作る」と指します
+- Claude Code：プロジェクトに .claude/rules/ フォルダを作って DESIGN-ja-lite.md を置き、ファイルの頭に次の4行を足します。画面のファイルを読み書きするときだけ読まれます（[Claude Code の公式の説明](https://code.claude.com/docs/en/memory) の Path-specific rules。2026-12-03 に書いてあった手順）。毎回読ませたいときは、代わりに CLAUDE.md に `@DESIGN-ja-lite.md` の1行を書きます
+  ```
+  ---
+  paths:
+    - "**/*.{html,css,tsx,jsx}"
+  ---
+  ```
+- Cursor：DESIGN-ja-lite.md をプロジェクトに置き、.cursor/rules から「日本語の画面はこの決まりで作る」と指します
 - v0：プロンプト欄の「+」→ Instructions → New Instruction を開き、Title に「日本語の画面の決まり」、Rule に DESIGN-ja-lite.md の中身を貼って Add。使うチャットで「+」からこの項目にチェックを入れると、チェックを外すまで効きます（[v0 の公式の説明](https://v0.app/docs/instructions)。2026-12-02 に書いてあった手順。文字数の上限は説明に書かれていません）
 - ChatGPT：DESIGN-ja-lite.md の中身を最初の指示に貼ります
 - 調べる：https://nihongo.komasu.app/ に HTML を貼るか、ブックマークレット.html のボタンをブックマークバーへドラッグして、調べたいページで押します
 - 件数だけ端末で数える：`node check-ja-lite.mjs <URL または HTML ファイル>`（スマホ375pxとPC1280pxで、見出しの途中折れ・行間・文字の小ささ・行頭禁則を数えます）
 - 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
-- 見本ページ（5業種）で数えた結果は 検査の結果.md
+- 見本ページ（5業種）で数えた結果は 検査の結果.md（同じ本文で、決まり無し132件 → DESIGN-ja-lite.md だけを読ませた CSS で1件）
 
 ## 製品版
 
