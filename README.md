@@ -26,6 +26,13 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 - 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
 - 見本ページ（5業種）で数えた結果は 検査の結果.md（同じ本文で、決まり無し132件 → DESIGN-ja-lite.md だけを読ませた CSS で1件）
 
+## 取り込む前に確かめる所
+
+- DESIGN-ja-lite.md は文だけのファイルです。hook やスクリプトは入っておらず、AI に読ませても何も自動では動きません
+- check-ja-lite.mjs は、渡した URL か HTML ファイルを手元の Playwright で開いて数えるだけです。書き込むのは、HTML ファイルを渡したときに OS の一時フォルダへ置く1枚（check-ja-lite-<時刻>.html）だけで、調べた中身をどこかへ送る処理はありません
+- ブックマークレットは、押したページの中に赤枠と件数を出すだけで、fetch などの外へ送る処理は持っていません
+- ライセンスは MIT です（LICENSE）
+
 ## 製品版
 
 https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=readme
