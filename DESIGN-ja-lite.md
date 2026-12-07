@@ -1,6 +1,6 @@
 # DESIGN-ja-lite.md — 日本語の画面の決まり（無料版）
 
-このファイルを、Claude Code なら `CLAUDE.md` から読み込ませるか、そのままプロジェクトの直下に置いてください。Cursor なら `.cursor/rules/design-ja.mdc` として置き、頭に `---` で囲んだ `alwaysApply: true` を書きます（AGENTS.md に書いてもよい）。v0・Bolt・Lovable ならチャットの最初に貼ります。
+このファイルを、Claude Code ならプロジェクトに置き、`CLAUDE.md` に `@DESIGN-ja-lite.md` の1行を書いて読み込ませます（直下に置くだけでは読まれません。フォルダの中なら `@./フォルダ名/DESIGN-ja-lite.md` と `./` から書きます。フォルダ名が日本語だと `./` が無いとき読まれません）。Cursor なら `.cursor/rules/design-ja.mdc` として置き、頭に `---` で囲んだ `alwaysApply: true` を書きます（AGENTS.md に書いてもよい）。v0・Bolt・Lovable ならチャットの最初に貼ります。
 
 AIは英語の画面を前提に CSS を書くため、日本語では「行間が詰まる」「句読点や小さい『っ』が行の頭に来る」「見出しが単語の途中で折れる」「1行が長すぎて読めない」「漢字だけ別のフォントで出る」が起きます。以下はそれを最初から起こさないための決まりです。数値は W3C の「日本語組版処理の要件（JLREQ）」と、日本の主要サイトの実測から決めています。
 
@@ -29,12 +29,35 @@ AIは英語の画面を前提に CSS を書くため、日本語では「行間�
 | 場所 | PC | スマホ |
 |---|---|---|
 | 本文 | 16px | 16px（15px 未満にしない） |
-| 注記・小さい文字 | 13〜14px | 13px（12px 未満にしない） |
+| 注記・補足・フッター・カードの説明（文になっている物） | 15px | 15px（本文と同じ扱い。13〜14px にしない） |
+| 札・日付・図の説明（1行で終わる30字未満の言葉だけ） | 13px | 13px（12px 未満にしない） |
 | 見出し（h2） | 28〜32px | 22〜24px |
 | 大見出し（h1） | 36〜48px | 26〜30px |
 | ボタン | 16px | 16px |
 
 - 漢字は画数が多いので、英語の画面と同じ 14px の本文は小さすぎる。
+- 「※」で始まる注意書き、`.note`、フッターの住所や電話の段落も、句点で終わる文なら本文と同じく 15px 以上にする。目立たせたくないときは、文字を小さくせず色（`#555` 程度）で差を付ける。
+- 文字の大きさは、次の土台を `<style>` の最初にそのまま写し、後ろでは変数（`var(--fs-…)`）だけで指定する。px の数値を新しく書かない。
+
+```css
+:root {
+  --fs-body: 1rem;        /* 16px 本文 */
+  --fs-note: 0.9375rem;   /* 15px 注記・補足・フッター・カードの説明・表のセル（文になる物の最小） */
+  --fs-label: 0.8125rem;  /* 13px 札・日付・図の説明（30字未満の1行だけ） */
+  --fs-h2: clamp(1.375rem, 1rem + 2vw, 2rem);
+  --fs-h1: clamp(1.625rem, 1.1rem + 3vw, 3rem);
+}
+html { font-size: 100%; }  /* html に px を付けない（rem がずれる） */
+body { font-size: var(--fs-body); line-height: 1.8; }
+p, li, dd, blockquote { font-size: var(--fs-body); line-height: 1.8; }
+td, th { font-size: var(--fs-note); line-height: 1.6; }
+.note, .notice, .caption, small, footer, footer p, .card p {
+  font-size: var(--fs-note); line-height: 1.8; color: #555;
+}
+.label, .tag, .date, figcaption { font-size: var(--fs-label); line-height: 1.4; }
+```
+
+- 上の `.note` や `footer p` に、あとからほかのセレクタや `@media`（スマホ用を含む）で 13px や 14px を付け直さない。
 
 ### 3. 行間と字間
 

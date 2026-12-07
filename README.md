@@ -24,11 +24,17 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 - 調べる：https://nihongo.komasu.app/ に HTML を貼るか、ブックマークレット.html のボタンをブックマークバーへドラッグして、調べたいページで押します
 - 件数だけ端末で数える：`node check-ja-lite.mjs <URL または HTML ファイル>`（スマホ375pxとPC1280pxで、見出しの途中折れ・行間・文字の小ささ・行頭禁則を数えます）
 - 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
+- AI が直すたびに数える（Claude Code）：hooks/settings.example.json の中身を .claude/settings.json に写すと、AI が .html を書いた・直したたびに check-ja-lite.mjs が回り、崩れが1件以上なら件数が AI へ返って直させます。崩れ0のときと .html 以外では何もしません（command の住所は置いた場所に合わせて直します）
 - 見本ページ（5業種）で数えた結果は 検査の結果.md（同じ本文で、決まり無し132件 → DESIGN-ja-lite.md だけを読ませた CSS で1件）
+
+## 読まれているかの確かめ方
+
+AI に「DESIGN-ja-lite の決まりで本文の行間と字間はいくつ？ファイルは開かずに答えて」と聞きます。
+「1.8（1.7〜2.0）と 0.04em」が返れば読まれています。「分からない」と返るか、ファイルを開きに行くなら読まれていないので、CLAUDE.md の `@` の行を見直します。
 
 ## 取り込む前に確かめる所
 
-- DESIGN-ja-lite.md は文だけのファイルです。hook やスクリプトは入っておらず、AI に読ませても何も自動では動きません
+- DESIGN-ja-lite.md は文だけのファイルです。AI に読ませても何も自動では動きません。hook は hooks/ に分けてあり、自分で .claude/settings.json に書いたときだけ動きます（hooks/check-ja-hook.mjs は渡されたファイルの名前を読み、check-ja-lite.mjs を回して件数を返すだけです）
 - check-ja-lite.mjs は、渡した URL か HTML ファイルを手元の Playwright で開いて数えるだけです。書き込むのは、HTML ファイルを渡したときに OS の一時フォルダへ置く1枚（check-ja-lite-<時刻>.html）だけで、調べた中身をどこかへ送る処理はありません
 - ブックマークレットは、押したページの中に赤枠と件数を出すだけで、fetch などの外へ送る処理は持っていません
 - ライセンスは MIT です（LICENSE）
