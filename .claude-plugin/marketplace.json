@@ -1,0 +1,14 @@
+{
+  "name": "nihongo-ui",
+  "owner": {
+    "name": "nihongo-ui"
+  },
+  "description": "日本語のページを AI に崩さず作らせる決まりと検査（nihongo-ui）",
+  "plugins": [
+    {
+      "name": "nihongo-ui-lite",
+      "source": "./",
+      "description": "AI が作る日本語のページの崩れ（行間、1行の字数、禁則、見出しの折れ、和文フォント）を減らす決まりと、.html を書いたたびに数える検査（無料版・MIT）"
+    }
+  ]
+}

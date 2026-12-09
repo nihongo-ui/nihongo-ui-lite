@@ -11,7 +11,13 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 
 ## 使い方
 
-- Claude Code：プロジェクトに .claude/rules/ フォルダを作って DESIGN-ja-lite.md を置き、ファイルの頭に次の4行を足します。画面のファイルを読み書きするときだけ読まれます（[Claude Code の公式の説明](https://code.claude.com/docs/en/memory) の Path-specific rules。2026-12-03 に書いてあった手順）。毎回読ませたいときは、代わりに CLAUDE.md に `@DESIGN-ja-lite.md` の1行を書きます
+- Claude Code（いちばん手軽）：Claude Code の中で次の2行を打つと、決まり（スキル）と、.html を書いたたびに崩れを数える hook がまとめて入ります
+  ```
+  /plugin marketplace add nihongo-ui/nihongo-ui-lite
+  /plugin install nihongo-ui-lite@nihongo-ui
+  ```
+  hook が件数を数えるには Node 18 以上と Playwright が要ります（下の「要る物」）。外すときは `/plugin uninstall nihongo-ui-lite@nihongo-ui`
+- Claude Code（プラグインを使わずに置く）：プロジェクトに .claude/rules/ フォルダを作って DESIGN-ja-lite.md を置き、ファイルの頭に次の4行を足します。画面のファイルを読み書きするときだけ読まれます（[Claude Code の公式の説明](https://code.claude.com/docs/en/memory) の Path-specific rules。2026-12-03 に書いてあった手順）。毎回読ませたいときは、代わりに CLAUDE.md に `@DESIGN-ja-lite.md` の1行を書きます
   ```
   ---
   paths:
