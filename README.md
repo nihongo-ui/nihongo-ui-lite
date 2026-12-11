@@ -47,7 +47,11 @@ AI に「DESIGN-ja-lite の決まりで本文の行間と字間はいくつ？�
 
 ## 製品版
 
-https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=readme
+この無料版は1〜5節です。6〜9節（文字と約物、店や会社のページの型、色と余白、Tailwind での書き方）と直しの CSS、効かない時の表を足した全文版は note に置いています（980円・ファイル付き）：https://nihongo.komasu.app/n/github
+
+6業種の見本と、写真と一覧を出す検査の道具まで入った製品版は BOOTH にあります：
+
+https://nihongo.komasu.app/go/github
 
 ## ライセンス
 
