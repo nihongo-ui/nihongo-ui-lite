@@ -31,7 +31,7 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
 - 件数だけ端末で数える：`node check-ja-lite.mjs <URL または HTML ファイル>`（スマホ375pxとPC1280pxで、見出しの途中折れ・行間・文字の小ささ・行頭禁則を数えます）
 - 要る物：Node 18 以上と Playwright（`npm i playwright` のあと `npx playwright install chromium`）。PC の Chrome を使うなら環境変数 CHECKJA_CHANNEL=chrome
 - AI が直すたびに数える（Claude Code）：hooks/settings.example.json の中身を .claude/settings.json に写すと、AI が .html を書いた・直したたびに check-ja-lite.mjs が回り、崩れが1件以上なら件数が AI へ返って直させます。崩れ0のときと .html 以外では何もしません（command の住所は置いた場所に合わせて直します）
-- 見本ページ（5業種）で数えた結果は 検査の結果.md（同じ本文で、決まり無し132件 → DESIGN-ja-lite.md だけを読ませた CSS で1件）
+- 見本ページ（5業種）で数えた結果は 検査の結果.md（同じ本文で、決まり無し132件 → DESIGN-ja-lite.md だけを読ませた CSS で1件）。AI にページ全体を書かせて数えた別の試し（3業種×5回、106件→69件→注記の節を直して4件）は Zenn の記事 https://zenn.dev/nihongo_ui/articles/858c7a9ae47f5b にあり、数えた物が違います
 
 ## 読まれているかの確かめ方
 
