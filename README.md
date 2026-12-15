@@ -2,6 +2,16 @@
 
 > **English summary:** Free, MIT-licensed rules file (DESIGN-ja-lite.md) for AI coding tools such as Claude Code and Cursor, so the Japanese web pages they generate keep proper Japanese typography: line height, line length, CJK line-breaking (kinsoku), headings that do not break mid-word, and Japanese font fallbacks. It also includes a bookmarklet that flags these issues on any page. On five sample pages with the same copy, English-default CSS had 132 issues and CSS written from DESIGN-ja-lite.md alone had 1 ([検査の結果.md](検査の結果.md)). The docs are in Japanese because the intended users build Japanese sites. A paid edition is sold separately; everything in this repository is free to use.
 
+## 無料版と製品版の違い
+
+| | 無料版（このリポジトリ・MIT） | 製品版（[BOOTH](https://nihongo.komasu.app/go/github)・1,480円） |
+|---|---|---|
+| AI に読ませる決まり | 前半（フォント、文字の大きさ、行間と字間、1行の字数、改行と禁則） | 全部（日本の店や会社のページに要る電話と LINE のボタン、税込の料金表、特定商取引法の表記、Tailwind・Next.js の書き方まで） |
+| 崩れを見つける | ブックマークレット（開いているページに赤枠と件数）、check-ja-lite.mjs（4種類の件数） | check-ja.mjs（PC とスマホの幅で9種類を数え、赤枠の写真と一覧を出す） |
+| ページの型と見本 | なし | 6業種の見本（直す前と後）、段落の最後の孤立を防ぐ ja-tidy.js |
+
+![定食屋の見本ページを製品版の検査に通したスマホの幅の写真。崩れた所に赤い枠が付く](images/check-redframe-sp.png)
+
 AIに日本語のページを作らせると起きる崩れ（行間が詰まる、1行が長すぎる、見出しが単語の途中で折れる、句読点や小さい「っ」が行の頭に来る、漢字だけ別のフォントで出る）を防ぐ決まりの一部と、押すだけの検査です。
 
 - DESIGN-ja-lite.md：AIに読ませる決まり（フォント、文字の大きさ、行間と字間、1行の字数、改行と禁則）
@@ -45,9 +55,9 @@ AI に「DESIGN-ja-lite の決まりで本文の行間と字間はいくつ？�
 - ブックマークレットは、押したページの中に赤枠と件数を出すだけで、fetch などの外へ送る処理は持っていません
 - ライセンスは MIT です（LICENSE）
 
-## 製品版
+## note の記事版（980円）
 
-この無料版は1〜5節です。6〜9節（文字と約物、店や会社のページの型、色と余白、Tailwind での書き方）と直しの CSS、効かない時の表を足した全文版は note に置いています（980円・ファイル付き）：https://nihongo.komasu.app/n/github
+この無料版は1〜5節です。6〜9節（文字と約物、店や会社のページの型、色と余白、Tailwind での書き方）と直しの CSS、効かない時の表を足した全文を、記事の形で note に置いています（980円・ファイル付き。上の表の BOOTH の製品版とは別の品で、検査の道具と見本は付きません）：https://nihongo.komasu.app/n/github
 
 6業種の見本と、写真と一覧を出す検査の道具まで入った製品版は BOOTH にあります：
 
