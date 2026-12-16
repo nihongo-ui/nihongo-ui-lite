@@ -1,6 +1,6 @@
 // check-ja-hook.mjs — Claude Code の PostToolUse hook で、AI が .html を書いた・直したたびに check-ja-lite.mjs を回す受け口
 // 崩れが1件以上なら、件数を AI へ返して直させる（終了コード2で stderr が AI に渡る）。崩れ0のときと .html 以外は何もしない。
-// 置き方は hooks/README.md。自分で .claude/settings.json に書いたときだけ動く。
+// プラグインで入れると hooks.json で自動で動く。手で置くときの置き方は hooks/README.md。
 import { spawnSync } from 'node:child_process';
 import { dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';

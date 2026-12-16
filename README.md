@@ -26,7 +26,7 @@ AIに日本語のページを作らせると起きる崩れ（行間が詰まる
   /plugin marketplace add nihongo-ui/nihongo-ui-lite
   /plugin install nihongo-ui-lite@nihongo-ui
   ```
-  hook が件数を数えるには Node 18 以上と Playwright が要ります（下の「要る物」）。外すときは `/plugin uninstall nihongo-ui-lite@nihongo-ui`
+  hook が件数を数えるには Node 18 以上と Playwright が要ります。作業するフォルダで `npm i playwright` と `npx playwright install chromium` を打ってください。外すときは `/plugin uninstall nihongo-ui-lite@nihongo-ui`
 - Claude Code（プラグインを使わずに置く）：プロジェクトに .claude/rules/ フォルダを作って DESIGN-ja-lite.md を置き、ファイルの頭に次の4行を足します。画面のファイルを読み書きするときだけ読まれます（[Claude Code の公式の説明](https://code.claude.com/docs/en/memory) の Path-specific rules。2026-12-03 に書いてあった手順）。毎回読ませたいときは、代わりに CLAUDE.md に `@DESIGN-ja-lite.md` の1行を書きます
   ```
   ---
@@ -50,7 +50,7 @@ AI に「DESIGN-ja-lite の決まりで本文の行間と字間はいくつ？�
 
 ## 取り込む前に確かめる所
 
-- DESIGN-ja-lite.md は文だけのファイルです。AI に読ませても何も自動では動きません。hook は hooks/ に分けてあり、自分で .claude/settings.json に書いたときだけ動きます（hooks/check-ja-hook.mjs は渡されたファイルの名前を読み、check-ja-lite.mjs を回して件数を返すだけです）
+- DESIGN-ja-lite.md は文だけのファイルです。AI に読ませても何も自動では動きません。hook は hooks/ に分けてあり、プラグインとして入れたとき（hooks.json）か、自分で .claude/settings.json に書いたときに動きます（hooks/check-ja-hook.mjs は渡されたファイルの名前を読み、check-ja-lite.mjs を回して件数を返すだけです）
 - check-ja-lite.mjs は、渡した URL か HTML ファイルを手元の Playwright で開いて数えるだけです。書き込むのは、HTML ファイルを渡したときに OS の一時フォルダへ置く1枚（check-ja-lite-<時刻>.html）だけで、調べた中身をどこかへ送る処理はありません
 - ブックマークレットは、押したページの中に赤枠と件数を出すだけで、fetch などの外へ送る処理は持っていません
 - ライセンスは MIT です（LICENSE）

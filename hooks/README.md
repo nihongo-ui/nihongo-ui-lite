@@ -1,4 +1,6 @@
-# hooks（Claude Code 用・自分で書いたときだけ動きます）
+# hooks（Claude Code 用）
+
+プラグインで入れた場合は、この hook は hooks.json で自動で動きます。下の手順は要りません。下は、プラグインを使わず手で置く場合です。
 
 AI（Claude Code）が .html を書いた・直したたびに check-ja-lite.mjs を回し、崩れが1件以上なら件数を AI へ返して直させる設定例です。
 

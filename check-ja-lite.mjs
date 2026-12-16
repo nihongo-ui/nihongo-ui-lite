@@ -7,15 +7,23 @@
 import { createRequire } from 'node:module';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Playwright は、この道具の置き場 → 作業中のフォルダ → 調べるファイルの置き場 の順に探す
+// （プラグインで入れると道具は ~/.claude/plugins の下に置かれ、作業中のフォルダの node_modules が見えないため）
 let chromium;
-const req = createRequire(import.meta.url);
-for (const name of ['playwright', 'playwright-core', process.env.CHECKJA_PLAYWRIGHT].filter(Boolean)) {
-  try { ({ chromium } = req(name)); break; } catch (e) {}
+const from = [import.meta.url];
+for (const dir of [process.env.CLAUDE_PROJECT_DIR, process.cwd(), process.argv[2] && !/^https?:/.test(process.argv[2]) ? dirname(resolve(process.argv[2])) : null]) {
+  if (dir) from.push(join(dir, '_'));
 }
-if (!chromium) { console.error('Playwright が見つかりません。npm i playwright と npx playwright install chromium を先に。'); process.exit(2); }
+search: for (const base of from) {
+  const req = createRequire(base);
+  for (const name of ['playwright', 'playwright-core', process.env.CHECKJA_PLAYWRIGHT].filter(Boolean)) {
+    try { ({ chromium } = req(name)); break search; } catch (e) {}
+  }
+}
+if (!chromium) { console.error('Playwright が見つかりません。作業中のフォルダで npm i playwright と npx playwright install chromium を打ってください。'); process.exit(2); }
 
 const target = process.argv[2];
 if (!target) { console.error('使い方: node check-ja-lite.mjs <URL またはHTMLファイル>'); process.exit(2); }
