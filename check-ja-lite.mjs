@@ -5,7 +5,7 @@
 // 要る物: Node.js 18 以上と Playwright（npm i playwright のあと npx playwright install chromium）。
 //   PC の Chrome を使うときは、環境変数 CHECKJA_CHANNEL=chrome を付ける。
 import { createRequire } from 'node:module';
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -27,13 +27,15 @@ if (!chromium) { console.error('Playwright が見つかりません。作業中�
 
 const target = process.argv[2];
 if (!target) { console.error('使い方: node check-ja-lite.mjs <URL またはHTMLファイル>'); process.exit(2); }
+if (!/^https?:/.test(target) && !existsSync(resolve(target))) { console.error('ファイルが見つかりません: ' + target); process.exit(2); }
 let url = /^https?:/.test(target) ? target : pathToFileURL(resolve(target)).href;
 // 頭（<!doctype html>）の無い HTML の断片は、そのままだと互換モードで開いて数字が狂うので、頭を付けた写しで調べる
 if (!/^https?:/.test(target)) {
   const src = readFileSync(resolve(target), 'utf8');
   if (!/^\s*<!doctype/i.test(src)) {
     const tmp = join(tmpdir(), 'check-ja-lite-' + Date.now() + '.html');
-    writeFileSync(tmp, '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + src + '</body></html>');
+    process.on('exit', () => rmSync(tmp, { force: true }));
+    writeFileSync(tmp, '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="' + pathToFileURL(resolve(target)).href + '"></head><body>' + src + '</body></html>');
     url = pathToFileURL(tmp).href;
     console.log('頭（<!doctype html>）が無いので、頭を付けた写しで調べます');
   }
@@ -96,5 +98,5 @@ for (const [name, vp] of [['スマホ 375px', { width: 375, height: 812 }], ['PC
   total += Object.values(c).reduce((a, b) => a + b, 0);
 }
 await browser.close();
-console.log('全部の崩れ（9種類）と写真つきの一覧、直しのCSSは製品版：https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=cli');
+console.log('全部の崩れ（13種類）と写真つきの一覧、直しのCSSは製品版：https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=cli');
 process.exit(total ? 1 : 0);

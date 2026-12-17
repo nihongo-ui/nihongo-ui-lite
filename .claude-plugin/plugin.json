@@ -1,6 +1,6 @@
 {
   "name": "nihongo-ui-lite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "AI が作る日本語のページの崩れを減らす決まり（DESIGN-ja-lite.md）と、.html を書いたたびに崩れを数える hook（無料版・MIT）",
   "license": "MIT",
   "keywords": [
@@ -16,4 +16,4 @@
   "network": {
     "hosts": []
   }
-}
+}
