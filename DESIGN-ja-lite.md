@@ -97,10 +97,12 @@ h1, h2, h3, .catch, button {
   word-break: auto-phrase;   /* 文節の切れ目で改行する（Chrome 119 以降。lang="ja" が要る） */
   text-wrap: balance;        /* 行の長さをそろえる（主要3ブラウザ） */
 }
+/* 下の1つは必ず一緒に入れる。見出しの中に折り返さない塊（white-space: nowrap）があると、balance と重なって Chrome・Edge で頁が固まる事がある。塊のある見出しだけ balance を外す */
+:is(h1, h2, h3, h4, .catch, button, .btn, summary):has(.nw, [style*="nowrap"]) { text-wrap: wrap !important; }
 ```
 
 - 見出しやキャッチコピーは、単語の途中で折れると読めない。`word-break: auto-phrase` が効かないブラウザ（Safari・Firefox）のために、見出しは文節ごとに `<wbr>` を入れるか、BudouX（Google の文節区切りの道具）を使う。
-- 文節の区切りは機械の推定なので、「我が／家」のように折れることがある。検査で見出しの折れが出たら、その言葉を `<span style="white-space:nowrap">我が家</span>` のように包む。
+- 文節の区切りは機械の推定なので、「我が／家」のように折れることがある。検査で見出しの折れが出たら、その言葉を `<span style="white-space:nowrap">我が家</span>` のように包む。`<span class="nw">` のように class で包んでもよい（`.nw { white-space: nowrap; }`）。包んだ見出しは、上の `:has` の1つで balance が外れる（外さないと Chrome・Edge で頁が固まる事がある）。だから上の `:has` の1つを必ず一緒に書く。
 - `<br>` で見た目の改行を作らない。スマホで2回折れる。改行したい位置は `<wbr>` で示すか、`<span style="display:inline-block">` で文節をまとめる。
 - 本文を `text-align: justify`（両端揃え）にするのは、上の禁則を付けたときだけ。
 - 長い本文を中央揃えにしない。中央揃えは3行までの見出しとボタンだけ。
