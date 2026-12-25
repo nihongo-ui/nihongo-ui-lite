@@ -98,5 +98,5 @@ for (const [name, vp] of [['スマホ 375px', { width: 375, height: 812 }], ['PC
   total += Object.values(c).reduce((a, b) => a + b, 0);
 }
 await browser.close();
-console.log('全部の崩れ（13種類）と写真つきの一覧、直しのCSSは製品版：https://komasu.booth.pm/items/9259519?utm_source=github&utm_medium=cli');
+console.log('孤立（段落の最後の行に1〜3字だけが残る崩れ）は、この無料版の決まりでは減りません（AI に店のページを書かせて数えると、ルールなし86件・無料版87件・製品版27件）。孤立を防ぐ決まりと、残った崩れに赤枠を付ける検査は製品版にあります：https://nihongo.komasu.app/go/lite-cli');
 process.exit(total ? 1 : 0);
